@@ -133,3 +133,9 @@ def test_source_field():
 def test_source_field_several_joined():
     hdr = HDR.replace("K:HP", "B:Book One\nB:Book Two\nK:HP")
     assert parse_abc(hdr + "A2|\n")[0].source == "Book One; Book Two"
+
+
+def test_grace_before_bar_is_dropped_not_merged():
+    t = parse_abc(HDR + "g/f/e {g}| {Gdc}d2|\n")[0]
+    assert notes(t)[-1].grace == "Gdc"
+    assert any("{g} before a barline" in w for w in t.warnings)

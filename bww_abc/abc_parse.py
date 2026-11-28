@@ -196,6 +196,10 @@ class _TuneParser:
             elif kind == "bar":
                 bar = m.group("bar")
                 bar = {":||": ":|", ":|]": ":|", "[|:": "|:"}.get(bar, bar)
+                if pending_grace:
+                    self.warn(f"line {lineno}: grace {{{pending_grace}}} before a barline "
+                              "with no note; dropped")
+                    pending_grace = ""
                 items.append(Bar(bar))
                 if m.group("bar_num"):
                     items.append(Ending(int(m.group("bar_num"))))
