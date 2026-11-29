@@ -69,17 +69,45 @@ def test_stdout_rejects_multi_tune(tmp_path):
     assert main([str(src), "--stdout"]) == 2
 
 
-def test_all_only_pipe_folders(tmp_path):
+def test_folder_mirrors_subfolders(tmp_path):
     write(tmp_path / "tunes" / "pipe_reel" / "a.abc")
-    write(tmp_path / "tunes" / "piobaireachd" / "b.abc")
+    write(tmp_path / "tunes" / "pipe_jig" / "sub" / "b.abc")
+    write(tmp_path / "tunes" / "top.abc")
+    write(tmp_path / "tunes" / ".git" / "hidden.abc")
     out = tmp_path / "out"
-    assert main(["--all", str(tmp_path / "tunes"), "-o", str(out)]) == 0
-    assert (out / "pipe_reel" / "a.bww").exists()
-    assert not (out / "piobaireachd").exists()
+    assert main([str(tmp_path / "tunes"), "-o", str(out)]) == 0
+    assert (out / "tunes" / "pipe_reel" / "a.bww").exists()
+    assert (out / "tunes" / "pipe_jig" / "sub" / "b.bww").exists()
+    assert (out / "tunes" / "top.bww").exists()
+    assert not (out / "tunes" / ".git").exists()
 
 
-def test_all_requires_out(tmp_path):
-    assert main(["--all", str(tmp_path)]) == 2
+def test_several_folders_keep_their_names(tmp_path):
+    write(tmp_path / "pipe_reel" / "a.abc")
+    write(tmp_path / "pipe_jig" / "a.abc")
+    write(tmp_path / "notes" / "c.abc")
+    out = tmp_path / "out"
+    assert main([str(tmp_path / "pipe_reel"), str(tmp_path / "pipe_jig"), "-o", str(out)]) == 0
+    assert (out / "pipe_reel" / "a.bww").exists() and (out / "pipe_jig" / "a.bww").exists()
+    assert not (out / "notes").exists()
+
+
+def test_folder_given_as_dot(tmp_path, monkeypatch):
+    write(tmp_path / "pipe_reel" / "a.abc")
+    monkeypatch.chdir(tmp_path / "pipe_reel")
+    assert main([".", "-o", str(tmp_path / "out")]) == 0
+    assert (tmp_path / "out" / "pipe_reel" / "a.bww").exists()
+
+
+def test_folder_without_abc_is_an_error(tmp_path, capsys):
+    (tmp_path / "empty").mkdir()
+    assert main([str(tmp_path / "empty"), "-o", str(tmp_path / "o")]) == 2
+    assert "no .abc files" in capsys.readouterr().err
+
+
+def test_stdout_rejects_folder(tmp_path):
+    write(tmp_path / "d" / "a.abc")
+    assert main([str(tmp_path / "d"), "--stdout"]) == 2
 
 
 def test_missing_file_fails(tmp_path, capsys):
@@ -91,7 +119,3 @@ def test_warnings_printed(tmp_path, capsys):
     main([str(src), "-o", str(tmp_path)])
     assert "chord" in capsys.readouterr().err
 
-
-def test_all_missing_folder_is_an_error(tmp_path, capsys):
-    assert main(["--all", str(tmp_path / "nope"), "-o", str(tmp_path / "o")]) == 2
-    assert "not a folder" in capsys.readouterr().err

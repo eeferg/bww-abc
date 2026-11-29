@@ -68,8 +68,14 @@ abc2bww tune.abc                      # → ./tune.bww
 abc2bww a.abc b.abc -o ~/bww/         # several files, into a chosen folder
 abc2bww tune.abc --stdout             # print instead of writing
 abc2bww tune.abc --force              # overwrite an existing .bww
-abc2bww --all tunes/ -o bww_out/      # every .abc under tunes/pipe_* folders
+abc2bww tunes/pipe_* -o bww_out/      # bww_out/pipe_reel/, bww_out/pipe_jig/, ...
 ```
+
+A folder argument works like `cp -r`: every `.abc` file beneath it is
+converted into a folder of the same name under `-o`, subfolders included.
+`abc2bww tunes/reels -o ~/bww/` writes `~/bww/reels/*.bww`, and
+`abc2bww tunes -o ~/bww/` writes `~/bww/tunes/reels/*.bww` and so on. Hidden
+folders such as `.git` are skipped.
 
 - A file holding several `X:` tunes gives `name001.bww`, `name002.bww` and so
   on, one tune per file, numbered the way abcm2ps numbers EPS files.

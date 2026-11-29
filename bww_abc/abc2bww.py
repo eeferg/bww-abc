@@ -80,12 +80,20 @@ def _convert_one(src: Path, out_dir: Path, force: bool) -> tuple[bool, bool]:
     return True, had_warnings
 
 
-def _collect_all(root: Path) -> list[tuple[Path, Path]]:
-    """(abc file, relative output folder) for every ABC file under pipe_* folders."""
+def _collect_folder(root: Path) -> list[tuple[Path, Path]]:
+    """(abc file, output subfolder) for every .abc under root.
+
+    Like `cp -r`, the output subfolder starts with root's own name, so
+    tunes/reels/x.abc given as `tunes/reels` lands in OUT/reels/x.bww.
+    Hidden folders (.git and the like) are skipped.
+    """
+    name = Path(root.resolve().name)
     pairs = []
-    for folder in sorted(p for p in root.iterdir() if p.is_dir() and p.name.startswith("pipe_")):
-        for abc in sorted(folder.rglob("*.abc")):
-            pairs.append((abc, abc.parent.relative_to(root)))
+    for abc in sorted(root.rglob("*.abc")):
+        rel = abc.parent.relative_to(root)
+        if any(part.startswith(".") for part in rel.parts):
+            continue
+        pairs.append((abc, name / rel))
     return pairs
 
 
@@ -94,17 +102,17 @@ def main(argv: list[str] | None = None) -> int:
         prog="abc2bww",
         description="Convert pipe-tune ABC files to Bagpipe Music Writer Gold (.bww).",
     )
-    parser.add_argument("files", nargs="*", type=Path, help="ABC file(s) to convert")
+    parser.add_argument("files", nargs="*", type=Path, metavar="PATH",
+                        help="ABC file(s) to convert; a folder converts every .abc under it"
+                             " into a folder of the same name under -o")
     parser.add_argument("-o", "--out", type=Path, help="output folder (default: current folder)")
     parser.add_argument("--force", action="store_true", help="overwrite existing .bww files")
     parser.add_argument("--stdout", action="store_true",
                         help="print the BWW instead of writing a file (one single-tune file only)")
-    parser.add_argument("--all", type=Path, metavar="DIR",
-                        help="convert every ABC file in DIR's pipe_* folders (needs -o)")
     args = parser.parse_args(argv)
 
     if args.stdout:
-        if args.all or len(args.files) != 1:
+        if len(args.files) != 1 or args.files[0].is_dir():
             print("--stdout takes exactly one ABC file", file=sys.stderr)
             return 2
         try:
@@ -122,20 +130,20 @@ def main(argv: list[str] | None = None) -> int:
             print(f"    {w}", file=sys.stderr)
         return 0
 
-    jobs: list[tuple[Path, Path]] = []
-    if args.all:
-        if args.out is None:
-            print("--all needs -o OUTPUT_FOLDER", file=sys.stderr)
-            return 2
-        if not args.all.is_dir():
-            print(f"--all: {args.all} is not a folder", file=sys.stderr)
-            return 2
-        jobs = [(abc, args.out / rel) for abc, rel in _collect_all(args.all)]
-    out_dir = args.out if args.out is not None else Path.cwd()
-    jobs += [(f, out_dir) for f in args.files]
-    if not jobs:
+    if not args.files:
         parser.print_usage(sys.stderr)
         return 2
+    out_dir = args.out if args.out is not None else Path.cwd()
+    jobs: list[tuple[Path, Path]] = []
+    for path in args.files:
+        if path.is_dir():
+            found = _collect_folder(path)
+            if not found:
+                print(f"{path}: no .abc files found", file=sys.stderr)
+                return 2
+            jobs += [(abc, out_dir / rel) for abc, rel in found]
+        else:
+            jobs.append((path, out_dir))
 
     failed = written = warned = 0
     for src, dest in jobs:
