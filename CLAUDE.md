@@ -11,7 +11,7 @@ publicly for other pipers:
   also reads legacy pre-Gold `.bmw` files.
 - `abc2bww`: ABC → BWW Gold, for pipe-tune ABC as written for abcm2ps.
 
-Sister project: **pipes2ps** (`~/projects/eeferg/pipes2ps`, ABC → score; Ed's
+Sister project: **pipes2ps** (`~/projects/pipes2ps`, ABC → score; Ed's
 edition of abcm2ps). A LaTeX tune-book framework is planned as a third part.
 
 Say "BWW" everywhere. Use "BMW" only for the legacy pre-Gold format, or for the
@@ -45,7 +45,7 @@ uv run bww2abc tune.bww                         # or the installed command
 uv run abc2bww tune.abc -o out/
 # corpus tests (skipped when unset):
 LEE_BWW_DIR="/run/user/1000/gvfs/smb-share:server=nas.local,share=share/Dropbox/_.piping/00.lee_and_sons/Light Music" \
-NA_MARAGAN_DIR=~/projects/eeferg/na_maragan_collection uv run pytest
+NA_MARAGAN_DIR=~/projects/na_maragan_collection uv run pytest
 ```
 
 Ed's installed copy is editable (`uv tool install -e .`), so it follows the
