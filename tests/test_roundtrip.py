@@ -33,15 +33,12 @@ NA_DIR = Path(os.environ["NA_MARAGAN_DIR"]).expanduser() if os.environ.get("NA_M
 # Each was inspected (2026-11-26): the converter reproduces Ed's ABC faithfully and
 # the ABC differs from Lee's BWW. Listed for Ed to review — either side may be wrong.
 KNOWN_DIFFS: dict[str, str] = {
-    "angus_j_maclellan.abc": "3rd part: Ed e3/16+d1/32 where Lee has e3/16+d1/16",
-    "clan_maccoll_2_4.abc": "4th part: Ed {gef}e dotted-8th + A 16th, Lee dotted-16th + 32nd",
+    "all_the_blue_bonnets_are_over_the_border_6_8.abc": "1st part: Lee has an extra dot that makes the bar too long; Ed leaves it out",
     "donald_maciver_2_4.abc": "2nd ending: Ed a 32nd after dotted c (Lee 16th, doesn't add up); last A 8th vs Lee quarter",
     "donald_macleans_farewell_to_oban_2_4.abc": "2nd ending: last {GAG}A 8th vs Lee quarter",
     "flowers_of_the_forest.abc": "Lee has a duplicated dot token ('d 'd) on a D; Ed single dot",
     "glendaurel_highlanders_6_8.abc": "2nd ending: Ed {GAG}A/ (16th) vs Lee dotted 8th",
     "meg_macrae_6_8.abc": "2nd ending: Ed {GdGe}B/ (16th) vs Lee dotted 8th",
-    "newmarket_house.abc": "2nd part: Ed doubling {gef}e vs Lee single {g}e",
-    "shepherds_crook.abc": "Ed starts with an extra C pickup; Lee's 'C' there is the common-time sign",
     "thornton_jig_pipes.abc": "Ed's setting adds 1st/2nd endings where Lee has a plain repeat",
 }
 

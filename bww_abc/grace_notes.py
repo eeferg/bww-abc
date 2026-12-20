@@ -142,7 +142,7 @@ GRACE: dict[str, str] = {
     "pelc": "gcecG",
     "peld": "gdedG",
     "lpeld": "gdedc",
-    "pele": "gefea",
+    "pele": "gefeA",
     "pelf": "gfgfe",
 
     # Thumb Peles
@@ -202,7 +202,7 @@ GRACE: dict[str, str] = {
     "hst2d": "dGdG",
     "lhst2d": "dcdc",
     "hst2e": "eAeA",
-    "hst2f": "fdfd",
+    "hst2f": "fefe",
     "hst2hg": "gfgf",
     "hst2ha": "agag",
 
@@ -232,7 +232,7 @@ GRACE: dict[str, str] = {
     "tst3c": "acGcGcG",
     "tst3d": "adGdGdG",
     "ltst3d": "adcdcdc",
-    "tst3e": "aeA2AeA",
+    "tst3e": "aeAeAeA",
     "tst3f": "afefefe",
     "tst3hg": "agfgfgf",
 
@@ -242,7 +242,7 @@ GRACE: dict[str, str] = {
     "hst3c": "cGcGcG",
     "hst3d": "dGdGdG",
     "lhst3d": "dcdcdc",
-    "hst3e": "eAeAEA",
+    "hst3e": "eAeAeA",
     "hst3f": "fefefe",
     "hst3hg": "gfgfgf",
     "hst3ha": "agagag",
@@ -320,6 +320,19 @@ GRACE: dict[str, str] = {
 
     # Grips (alternate)
     "deda": "GeG",
+
+    # Grips named after canntaireachd, on B (otro), C (odro) and D (adeda).
+    # Same notes as the half, G gracenote and thumb grips above, except adeda.
+    # Checked against print, except godro, adeda and tadeda, which follow the pattern.
+    "otro": "BGdG",
+    "odro": "cGdG",
+    "adeda": "dGeG",
+    "gotro": "gBGdG",
+    "godro": "gcGdG",
+    "gadeda": "gdGeG",
+    "totro": "aBGdG",
+    "todro": "acGdG",
+    "tadeda": "adGeG",
 
     # Echo Beat Grace notes
     "echolg": "G2",

@@ -33,6 +33,12 @@ _OVERRIDES: dict[str, str] = {
     "adGdG": "tgrpd",
     "dGdG": "hgrpd",
     "dGcG": "hbubly",
+    "BGdG": "hgrpb",   # grips, not their canntaireachd names (otro, odro...)
+    "cGdG": "hgrpc",
+    "gBGdG": "ggrpb",
+    "gcGdG": "ggrpc",
+    "aBGdG": "tgrpb",
+    "acGdG": "tgrpc",
     "GAG": "brl",   # birl
     "AGAG": "abr",  # birl from A
     "gAGAG": "gbr",  # G-gracenote birl

@@ -406,6 +406,12 @@ def convert(bww_text: str, filename: str = "input.bww", key_type: str = "HP", un
                 if k < len(tokens) and _DOT_RE.match(tokens[k]):
                     dot_token = tokens[k]
                     k += 1
+                    while k < len(tokens) and tokens[k] == dot_token:
+                        k += 1  # the same dot entered twice is still one dot
+                elif (k + 1 < len(tokens) and tokens[k].startswith("^t")
+                      and _DOT_RE.match(tokens[k + 1])):
+                    # dot written after the tie mark: E_4 ^te 'e
+                    dot_token = tokens.pop(k + 1)
 
                 measure += _abc_duration(denom, dot_token, unit)
 

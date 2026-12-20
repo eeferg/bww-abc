@@ -143,6 +143,10 @@ Some light-music gracings resolve to piobaireachd token names that BMW draws
 identically: `{eAfA}` → `embari`, `{fege}` → `endari`, `{gBeBG}` → `pelb`,
 `{GBG}` → `rodin`.
 
+Grips can also carry canntaireachd names: `otro` (B), `odro` (C), `adeda` (D),
+with `g` or `t` in front for a G or high A gracenote first. They're the same
+notes as `hgrpb`, `ggrpc` and so on, and abc2bww writes the grip names.
+
 ## Testing approach
 
 - **Unit tests:** one per mapping rule (`tests/test_*.py`).
