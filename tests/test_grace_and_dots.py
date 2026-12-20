@@ -59,6 +59,9 @@ def test_dot_after_tie_end_two_letter_note():
     assert "A2-A3B" in music("& sharpf sharpc 3_4 ^ts LA_4 LA_4 ^te 'la B_8 !I\n")
 
 
-def test_same_dot_twice_is_one_dot(capsys):
-    assert "B/d3/" in re.sub(r"B<d", "B/d3/", music("& sharpf sharpc 2_4 Br_16 Dl_8 'd 'd LA_4 !I\n"))
+def test_same_dot_twice_is_a_double_dot(capsys):
+    twice = music("& sharpf sharpc 2_4 D_4 'd 'd LA_16 !I\n")
+    assert "d7/A/" in twice.replace(" ", "")
+    assert twice == music("& sharpf sharpc 2_4 D_4 ''d LA_16 !I\n")
+    assert "d3A/" in music("& sharpf sharpc 2_4 D_4 'd LA_16 !I\n").replace(" ", "")
     assert "not recognised" not in capsys.readouterr().err

@@ -36,8 +36,10 @@ KNOWN_DIFFS: dict[str, str] = {
     "all_the_blue_bonnets_are_over_the_border_6_8.abc": "1st part: Lee has an extra dot that makes the bar too long; Ed leaves it out",
     "donald_maciver_2_4.abc": "2nd ending: Ed a 32nd after dotted c (Lee 16th, doesn't add up); last A 8th vs Lee quarter",
     "donald_macleans_farewell_to_oban_2_4.abc": "2nd ending: last {GAG}A 8th vs Lee quarter",
-    "flowers_of_the_forest.abc": "Lee has a duplicated dot token ('d 'd) on a D; Ed single dot",
+    "flowers_of_the_forest.abc": "Lee has double dots ('d 'd); Ed single dots",
+    "gareloch.abc": "2nd part: Lee has an extra dot that makes the bar too long; Ed leaves it out",
     "glendaurel_highlanders_6_8.abc": "2nd ending: Ed {GAG}A/ (16th) vs Lee dotted 8th",
+    "little_cascade.abc": "Lee has it as two files, one per page",
     "meg_macrae_6_8.abc": "2nd ending: Ed {GdGe}B/ (16th) vs Lee dotted 8th",
     "thornton_jig_pipes.abc": "Ed's setting adds 1st/2nd endings where Lee has a plain repeat",
 }

@@ -161,7 +161,7 @@ A dot token follows the note token. Tokens: `'<letter>` (single dot) or `''<lett
 where letter is one of `a b c d e f g h l`.
 
 Two variants turn up in real files: the dot can come after a tie end (`E_4 ^te 'e`), and the
-same dot can be entered twice (`'d 'd`), which still means one dot.
+same dot can be entered twice (`'d 'd`), which prints two dots, the same as `''d`.
 
 | Dot | BWW denom | ABC modifier |
 |-----|-----------|-------------|
